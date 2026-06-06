@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events | Talking Titans</title>
+    <style>
+        :root {
+            --primary: #6d28d9;
+            --secondary: #06b6d4;
+            --accent: #f59e0b;
+            --accent-hover: #d97706;
+            --bg-dark: #0f172a;
+            --card-bg: rgba(255, 255, 255, 0.06);
+            --card-border: rgba(255, 255, 255, 0.1);
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 24px 24px, 120px 120px, 120px 120px;
+            background-position: center center;
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        header {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        nav {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo-line {
+            width: 4px;
+            height: 28px;
+            background: linear-gradient(to bottom, var(--accent), var(--secondary));
+            border-radius: 2px;
+        }
+        .logo-text {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .logo-text span {
+            color: var(--accent);
+            -webkit-text-fill-color: initial;
+        }
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .nav-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.25s ease;
+            border: 1px solid transparent;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+        .nav-links a.active {
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(245,158,11,0.25);
+            background: rgba(245,158,11,0.08);
+        }
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+            flex: 1;
+            width: 100%;
+        }
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, #ffffff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .subtitle {
+            font-size: 1.15rem;
+            color: #94a3b8;
+            line-height: 1.6;
+            margin-bottom: 35px;
+            max-width: 700px;
+        }
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid var(--card-border);
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        .card-link:hover .card {
+            transform: translateY(-5px);
+            border-color: rgba(245, 158, 11, 0.4);
+            background: rgba(255, 255, 255, 0.09);
+            box-shadow: 0 20px 40px -15px rgba(245, 158, 11, 0.15);
+        }
+        .card h3 {
+            font-size: 1.4rem;
+            color: #ffffff;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .card-link:hover h3 {
+            color: var(--accent);
+        }
+        .card p {
+            color: #94a3b8;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        .action-tag {
+            display: inline-block;
+            margin-top: 15px;
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        footer {
+            padding: 30px;
+            text-align: center;
+            background: rgba(15, 23, 42, 0.8);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+        @media (min-width: 600px) {
+            nav {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+            .nav-links a {
+                flex: none;
+                width: auto;
+            }
+        }
+        @media (max-width: 599px) {
+            .nav-links {
+                justify-content: center;
+            }
+            .nav-links a {
+                flex: 1 1 calc(33.33% - 10px);
+                text-align: center;
+                font-size: 0.85rem;
+                padding: 10px 4px;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+        }
+</style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo-container">
+                <div class="logo-line"></div>
+                <div class="logo-text">Talking <span>Titans</span></div>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="programs.html">Programs</a>
+                <a href="events.html">Events</a>
+                <a href="about.html">About</a>
+                <a href="feedback.html">Feedback</a>
+                <a href="ai.html">Titan AI</a>
+                <a href="apply.html">Apply</a>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <h1>Upcoming Live Events</h1>
+        <p class="subtitle">Join our interactive events designed to help students become confident speakers and leaders.</p>
+
+        <a href="apply.html" class="card-link">
+            <div class="card">
+                <h3>🎤 Open Mic Night</h3>
+                <p><strong>Date:</strong> 6 August<br><strong>Time:</strong> 6:00 PM<br><strong>Duration:</strong> 2 Weeks</p>
+                <p>A welcoming platform where students can share speeches, stories, poems, or ideas in front of a supportive audience.</p>
+                <span class="action-tag">Reserve Your Seat →</span>
+            </div>
+        </a>
+
+        <a href="apply.html" class="card-link">
+            <div class="card">
+                <h3>🏆 Youth Speaker Challenge</h3>
+                <p><strong>Date:</strong> 13 August<br><strong>Time:</strong> 6:00 PM<br><strong>Duration:</strong> 2 Weeks</p>
+                <p>Take part in an exciting speaking challenge that tests confidence, creativity, and communication skills.</p>
+                <span class="action-tag">Reserve Your Seat →</span>
+            </div>
+        </a>
+    </div></div>
+    <footer>
+        &copy; 2026 Talking Titans. Engineered for Clear Communication.
+    </footer>
+</body>
+</html>
